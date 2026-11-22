@@ -102,7 +102,7 @@ Code and formal proofs: \href{https://github.com/BedrockInstitute/DESTInconsiste
 \newtheorem*{remark*}{Remark}
 
 \newcommand{\eps}{\varepsilon}
-\newcommand{\os}{\bar s}
+\newcommand{\os}{s^{*}}
 \newcommand{\ord}{\mathrm{ord}}
 \newcommand{\Ord}{\mathrm{Ord}}
 \newcommand{\ME}{\textup{ME}}
@@ -137,13 +137,13 @@ satisfies $A \in A \leftrightarrow A \notin A$, and the same argument refutes ev
 
 \begin{description}
 \item[Language.] First-order logic with $=$ and two membership relations $\in$ and $\eps$. For a side $s$ (one of ${\in}$, ${\eps}$) we write $x \in_s y$, let $\os$ be the other side, and call \mbox{$F_s(a) = \{x : x \in_s a\}$} the \emph{$s$-face} of~$a$. An object $a$ is \emph{regular} if $F_{\in}(a) = F_{\eps}(a)$.
-\item[Uniform formulas.] A formula is uniform if its only membership symbol is $\in$. Its \emph{$s$-reading} $\varphi^s$ interprets that symbol as $\in_s$. Thus $\varphi^{\in} = \varphi$, and $\varphi^{\eps}$ is what Holmes calls the dual of $\varphi$.
+\item[Uniform formulas.] A formula is uniform if its only membership symbol is $\in$. Its \emph{$s$-reading} $\varphi^s$ interprets that symbol as $\in_s$. Thus $\varphi^{\in} = \varphi$, and $\varphi^{\eps}$ is what Holmes calls the dual $\varphi^{*}$ of $\varphi$; we use the same star for the other side.
 \item[\ME{} (mixed extensionality).]\phantomsection\label{ax:ME} If $F_{\in}(x) = F_{\eps}(y)$, then $x = y$.
-\item[\COMP{} (comprehension).]\phantomsection\label{ax:COMP} For every uniform formula $\varphi(x)$ whose parameters are all regular there is \mbox{$A = \{x \mid \varphi\}$} with
+\item[\COMP{} (comprehension).]\phantomsection\label{ax:COMP} For every uniform formula $\varphi(x, \bar y)$ and all regular $\bar y$ there is \mbox{$A = \{x \mid \varphi(x, \bar y)\}$} with
 \[
-  F_{\eps}(A) = \{x : \varphi^{\in}(x)\}, \qquad F_{\in}(A) = \{x : \varphi^{\eps}(x)\},
+  F_{\eps}(A) = \{x : \varphi^{\in}(x, \bar y)\}, \qquad F_{\in}(A) = \{x : \varphi^{\eps}(x, \bar y)\},
 \]
-that is, $F_s(A) = \{x : \varphi^{\os}(x)\}$ for both sides $s$: the $s$-face of $A$ is given by the $\os$-reading of $\varphi$. Comprehension is thus \emph{crossed}. We write $\{x \mid \cdots\}$ for objects given by \COMP{} and $\{x : \cdots\}$ for classes, such as faces.
+that is, $F_s(A) = \{x : \varphi^{\os}(x, \bar y)\}$ for both sides $s$: the $s$-face of $A$ is given by the $\os$-reading of $\varphi$. Comprehension is thus \emph{crossed}. We write $\{x \mid \cdots\}$ for objects given by \COMP{} and $\{x : \cdots\}$ for classes, such as faces, and we leave the parameters $\bar y$ implicit where they play no role.
 \item[\REG{} (regularity).]\phantomsection\label{ax:REG} If one face of $x$ is included in the same face of some $y$ whose members on both sides are all regular, then $x$ is regular.
 \end{description}
 
@@ -289,11 +289,11 @@ Let $\gamma = \{x \mid x \in \alpha \wedge x \in \beta\}$. Its $s$-face and $\os
 \section{The ordinals are asymmetric}\label{sec:5}
 
 \begin{proposition}[Regular ordinals on one side]\label{prop:1}\code{one}
-If every $c$-ordinal is regular, then $\ord$ is asymmetric from $c$ to $\bar c$.
+If every $c$-ordinal is regular, then $\ord$ is asymmetric from $c$ to $c^{*}$.
 \end{proposition}
 
 \begin{proof}
-Let $b = \bar c$.
+Let $b = c^{*}$.
 \begin{enumerate}[label=(\roman*)]
 \item A $c$-ordinal is regular, hence a $b$-ordinal by {\hyperref[lem:5d]{Lemma~5(4)}}.
 \item This is {\hyperref[ord:O3]{(O3)}}.
@@ -333,7 +333,7 @@ This proposition is from \cite[after Theorem~5.1]{H05}, where the proof uses {\h
 \end{proof}
 
 \begin{proof}[Proof of {\hyperref[thm:2]{Theorem~2}}]
-By {\hyperref[prop:2]{Proposition~2}} and classical logic, some side $c$ has only regular ordinals. By {\hyperref[prop:1]{Proposition~1}}, $\ord$ is asymmetric from $c$ to $\bar c$, which contradicts {\hyperref[thm:1]{Theorem~1}}.
+By {\hyperref[prop:2]{Proposition~2}} and classical logic, some side $c$ has only regular ordinals. By {\hyperref[prop:1]{Proposition~1}}, $\ord$ is asymmetric from $c$ to $c^{*}$, which contradicts {\hyperref[thm:1]{Theorem~1}}.
 \end{proof}
 
 \begin{remark*}[The instances of {\hyperref[ax:COMP]{\COMP}}{} used]

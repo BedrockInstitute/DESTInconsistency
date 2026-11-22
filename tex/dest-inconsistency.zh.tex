@@ -191,7 +191,7 @@
 \newtheorem*{remark*}{注}
 
 \newcommand{\eps}{\varepsilon}
-\newcommand{\os}{\bar s}
+\newcommand{\os}{s^{*}}
 \newcommand{\ord}{\mathrm{ord}}
 \newcommand{\Ord}{\mathrm{Ord}}
 \newcommand{\ME}{\textup{ME}}
@@ -227,13 +227,13 @@ Holmes 借助均质性（regularity）公理证明了两种关系下的序数并
 % 条目标题较长（带英文括注），故标题单独成行，正文另起一段并缩进两字．
 \begin{description}[style=nextline, leftmargin=0pt, labelindent=2\ccwd, listparindent=2\ccwd, itemsep=4pt]
 \item[语言]\hspace*{2\ccwd}带等词的一阶逻辑，另有两种成员关系 $\in$、$\eps$，分别称为 $\in$ 侧与 $\eps$ 侧．对任一侧 $s$，将这一侧的关系记为 $x \in_s y$，另一侧记为 $\os$，并称 $F_s(a) = \{x : x \in_s a\}$ 为 $a$ 的 \emph{$s$-面}（$s$-face）．若 $F_{\in}(a) = F_{\eps}(a)$，即两面相同，则称 $a$ 为\emph{均质}（regular）对象．
-\item[齐一（uniform）公式]\hspace*{2\ccwd}仅以 $\in$ 作为成员符号的公式．它的 \emph{$s$-读法}（$s$-reading） $\varphi^s$ 把这个符号解释为 $\in_s$．于是 $\varphi^{\in} = \varphi$，而 $\varphi^{\eps}$ 就是 Holmes 所说的 $\varphi$ 的对偶．
+\item[齐一（uniform）公式]\hspace*{2\ccwd}仅以 $\in$ 作为成员符号的公式．它的 \emph{$s$-读法}（$s$-reading） $\varphi^s$ 把这个符号解释为 $\in_s$．于是 $\varphi^{\in} = \varphi$，而 $\varphi^{\eps}$ 就是 Holmes 所说的 $\varphi$ 的对偶 $\varphi^{*}$；另一侧也沿用这个星号．
 \item[\ME（混合外延性，mixed extensionality）]\phantomsection\label{ax:ME}\hspace*{2\ccwd}若 $F_{\in}(x) = F_{\eps}(y)$，则 $x = y$．
-\item[\COMP（概括，comprehension）]\phantomsection\label{ax:COMP}\hspace*{2\ccwd}对任意参数均质的齐一公式 $\varphi(x)$，存在对象 \mbox{$A = \{x \mid \varphi\}$}，使得
+\item[\COMP（概括，comprehension）]\phantomsection\label{ax:COMP}\hspace*{2\ccwd}对任意齐一公式 $\varphi(x, \bar y)$ 与任意均质参数 $\bar y$，存在对象 \mbox{$A = \{x \mid \varphi(x, \bar y)\}$}，使得
 \[
-  F_{\eps}(A) = \{x : \varphi^{\in}(x)\}, \qquad F_{\in}(A) = \{x : \varphi^{\eps}(x)\},
+  F_{\eps}(A) = \{x : \varphi^{\in}(x, \bar y)\}, \qquad F_{\in}(A) = \{x : \varphi^{\eps}(x, \bar y)\},
 \]
-也就是说，对两侧 $s$ 都有 $F_s(A) = \{x : \varphi^{\os}(x)\}$，即 $A$ 的 $s$-面由 $\varphi$ 的 $\os$-读法给出．这种概括因此称为\emph{交叉}概括．下文用 $\{x \mid \cdots\}$ 表示由概括得到的对象，用 $\{x : \cdots\}$ 表示类，例如面．
+也就是说，对两侧 $s$ 都有 $F_s(A) = \{x : \varphi^{\os}(x, \bar y)\}$，即 $A$ 的 $s$-面由 $\varphi$ 的 $\os$-读法给出．这种概括因此称为\emph{交叉}概括．下文用 $\{x \mid \cdots\}$ 表示由概括得到的对象，用 $\{x : \cdots\}$ 表示类，例如面；参数 $\bar y$ 不起作用时略去不写．
 \item[\REG（均质性，regularity）]\phantomsection\label{ax:REG}\hspace*{2\ccwd}若对某一侧 $s$ 有 $F_s(x) \subseteq F_s(y)$，且 $y$ 两侧的成员都是均质对象，则 $x$ 均质．
 \end{description}
 
@@ -379,11 +379,11 @@ $\ord(a)$ 为下列条件的合取，是一个不带参数的齐一公式：
 \section{序数的不对称}\label{sec:5}
 
 \begin{proposition}[一侧序数均质]\label{prop:1}\code{one}
-若 $c$ 侧只有均质序数，则 $\ord$ 从 $c$ 到 $\bar c$ 不对称．
+若 $c$ 侧只有均质序数，则 $\ord$ 从 $c$ 到 $c^{*}$ 不对称．
 \end{proposition}
 
 \begin{proof}
-记 $b = \bar c$．
+记 $b = c^{*}$．
 \begin{enumerate}[label=(\roman*)]
 \item 设 $x$ 是 $c$-序数，则 $x$ 均质，由\hyperref[lem:5d]{引理~5(4)} 可知 $x$ 也是 $b$-序数．
 \item 即 \hyperref[ord:O3]{(O3)}．
@@ -423,7 +423,7 @@ $\ord(a)$ 为下列条件的合取，是一个不带参数的齐一公式：
 \end{proof}
 
 \begin{proof}[{\hyperref[thm:2]{定理~2}} 的证明]
-由\hyperref[prop:2]{命题~2} 与经典逻辑可知，某一侧 $c$ 只有均质序数．再由\hyperref[prop:1]{命题~1}，$\ord$ 从 $c$ 到 $\bar c$ 不对称，这与\hyperref[thm:1]{定理~1} 矛盾．
+由\hyperref[prop:2]{命题~2} 与经典逻辑可知，某一侧 $c$ 只有均质序数．再由\hyperref[prop:1]{命题~1}，$\ord$ 从 $c$ 到 $c^{*}$ 不对称，这与\hyperref[thm:1]{定理~1} 矛盾．
 \end{proof}
 
 \begin{remark*}[用到的概括实例]
