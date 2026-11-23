@@ -78,12 +78,9 @@
 \newcommand{\codeat}[2]{\ifcsname line@#1\endcsname\else\errmessage{Unknown code key #1}\fi\icode{\csname line@#1\endcsname{#2}}}
 \input{codelinks}
 
-% 脚注统一用符号：署名的标题注为 *，正文脚注依次为 \dag 等．
+% 脚注统一用符号：依次为 *、\dag 等．
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
-% 标题注：PDF 中是署名 * 对应的页脚，HTML 中是作者名后的注释．
-\newcommand{\authornote}{通讯作者：Peter Zhang，\href{mailto:peterzhangsg@gmail.com}{peterzhangsg@gmail.com}\newline
-代码与形式证明：\href{https://github.com/BedrockInstitute/DESTInconsistency}{\texttt{github.com/BedrockInstitute/DESTInconsistency}}\newline
-\textcopyright\ 2026 Bedrock Institute．以 CC BY-NC-SA 4.0 许可发布．}
+\newcommand{\repolink}{\href{https://github.com/BedrockInstitute/DESTInconsistency}{\texttt{github.com/BedrockInstitute/DESTInconsistency}}}
 
 % 代码配色同 GitHub（两版共用）．
 \definecolor{shadecolor}{HTML}{F6F8FA}
@@ -98,7 +95,6 @@
 
 \iflatexml
 % HTML：版式、代码框、行内代码交给样式表（html/paper.css）；中文排版命令在这里不起作用．
-\newcommand{\titlenote}[1]{}
 \newcommand{\needspace}[1]{}
 \newcommand{\codesize}{}
 \newcommand{\icode}[1]{\lxWithClass{icode}{\texttt{#1}}}
@@ -118,7 +114,6 @@
 \makeatletter % start a new page unless #1 of space is left (as needspace's \Needspace)
 % 脚注：小五号，灰色；标记在首行行首，其余各行与正文对齐．
 \renewcommand{\@makefntext}[1]{\noindent\zihao{-5}\hangindent=0.9em\hangafter=1\color{black!65}\makebox[0.9em][l]{\@makefnmark}#1}
-\newcommand{\titlenote}[1]{\footnotetext[1]{\raisebox{\ht\strutbox}{\hypertarget{titlenote}{}}#1}\setcounter{footnote}{1}}
 \newcommand{\needspace}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}%
   \dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
   \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\break\fi\endgroup}
@@ -201,16 +196,11 @@
 \newcommand{\DESTm}{\ensuremath{\textup{DEST}^{-}}}
 
 \title{弱双面外延集合论不一致}
-\iflatexml
-\author{Bedrock Institute\thanks{\authornote}}
-\else
-\author{Bedrock Institute\hyperlink{titlenote}{\textsuperscript{*}}}
-\fi
+\author{Peter Zhang\\[0.2em] {\normalfont\zihao{5}\href{mailto:peterzhangsg@gmail.com}{\texttt{peterzhangsg@gmail.com}}}}
 \date{2026 年 11 月}
 
 \begin{document}
 \maketitle
-\titlenote{\authornote}
 
 \begin{abstract}
 我们证明了 Kisielewicz 的弱双面外延集合论（weak double extension set theory）\DEST{} 不一致：仅混合外延性（mixed extensionality）与概括（comprehension）这两条公理就已互相矛盾．\DEST{} 含有 $\in$ 与 $\eps$ 两种成员关系，可以解释 ZF，其一致性此前一直是开放问题．
@@ -219,7 +209,7 @@ Holmes 借助均质性（regularity）公理证明了两种关系下的序数并
 \[
   A = \{\, z \mid z = V \;\vee\; \ord(z) \;\vee\; \bigl(V \in z \wedge (z \in z \oplus \Theta(z))\bigr) \,\}
 \]
-满足 $A \in A \leftrightarrow A \notin A$；同一论证可以驳倒一切在这个意义下不对称的公式．接着，我们不用均质性公理，仅用混合外延性与概括推出了序数的不对称．这一不对称的方向可能与 Holmes 的相反．全文只有这一步用到经典逻辑．两部分都已用 Agda 和 Lean~4 形式化．另有一个不用经典逻辑的证明变体，作为附加代码形式化．
+满足 $A \in A \leftrightarrow A \notin A$；同一论证可以驳倒一切在这个意义下不对称的公式．接着，我们不用均质性公理，仅用混合外延性与概括推出了序数的不对称．这一不对称的方向可能与 Holmes 的相反．全文只有这一步用到经典逻辑．两部分都已用 Agda 和 Lean~4 形式化．另有一个不用经典逻辑的证明变体，作为附加代码形式化．代码见 \repolink．
 \end{abstract}
 
 \section{理论}\label{sec:1}
@@ -447,7 +437,7 @@ $\ord(a)$ 为下列条件的合取，是一个不带参数的齐一公式：
 
 \section{验证}\label{sec:6}
 
-定义、定理、引理和命题标题后的链接 \textup{\zihao{-5}[Agda\,$\cdot$\,Lean]} 指向首页所列代码仓库中的相应代码．
+代码仓库为 \repolink{}．定义、定理、引理和命题标题后的链接 \textup{\zihao{-5}[Agda\,$\cdot$\,Lean]} 指向其中的相应代码．
 
 \begin{itemize}
 \item \textbf{Agda}\quad 版本为 2.8.0.2．证明写在单个文件 \icode{agda/DESTInconsistency.agda} 中，不导入任何模块，文件头声明了 \icode{-{}-safe -{}-without-K} 选项．信任部分有两块：一是文件的第 0--1 节，给出逻辑、语法、两种读法、公理和不对称的定义；二是文件第 4 节中的定理陈述．定理原文如下：

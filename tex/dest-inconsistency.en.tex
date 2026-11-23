@@ -39,12 +39,9 @@
 \newcommand{\codeat}[2]{\ifcsname line@#1\endcsname\else\errmessage{Unknown code key #1}\fi\icode{\csname line@#1\endcsname{#2}}}
 \input{codelinks}
 
-% Footnotes are marked with symbols: * for the title note on the author, then \dag, ...
+% Footnotes are marked with symbols: *, \dag, ...
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
-% The title note: in the PDF a footnote marked * on the author; in the HTML a note on the author.
-\newcommand{\authornote}{Corresponding author: Peter Zhang, \href{mailto:peterzhangsg@gmail.com}{peterzhangsg@gmail.com}\newline
-Code and formal proofs: \href{https://github.com/BedrockInstitute/DESTInconsistency}{\texttt{github.com/BedrockInstitute/DESTInconsistency}}\newline
-\textcopyright\ 2026 Bedrock Institute. Licensed under CC BY-NC-SA 4.0.}
+\newcommand{\repolink}{\href{https://github.com/BedrockInstitute/DESTInconsistency}{\texttt{github.com/BedrockInstitute/DESTInconsistency}}}
 
 % Code: syntax colours as on GitHub.
 \definecolor{shadecolor}{HTML}{F6F8FA}
@@ -59,7 +56,6 @@ Code and formal proofs: \href{https://github.com/BedrockInstitute/DESTInconsiste
 
 \iflatexml
 % HTML: page layout, code boxes and inline code are left to the stylesheet (html/paper.css).
-\newcommand{\titlenote}[1]{}
 \newcommand{\needspace}[1]{}
 \newcommand{\codesize}{}
 \newcommand{\icode}[1]{\lxWithClass{icode}{\texttt{#1}}}
@@ -69,7 +65,6 @@ Code and formal proofs: \href{https://github.com/BedrockInstitute/DESTInconsiste
 \makeatletter % start a new page unless #1 of space is left (as needspace's \Needspace)
 % Footnote text: grey, mark in the margin of the first line, later lines aligned with the text.
 \renewcommand{\@makefntext}[1]{\noindent\hangindent=0.9em\hangafter=1\color{black!65}\makebox[0.9em][l]{\@makefnmark}#1}
-\newcommand{\titlenote}[1]{\footnotetext[1]{\raisebox{\ht\strutbox}{\hypertarget{titlenote}{}}#1}\setcounter{footnote}{1}}
 \newcommand{\needspace}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}%
   \dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
   \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\break\fi\endgroup}
@@ -112,16 +107,11 @@ Code and formal proofs: \href{https://github.com/BedrockInstitute/DESTInconsiste
 \newcommand{\DESTm}{\ensuremath{\textup{DEST}^{-}}}
 
 \title{Weak double extension set theory is inconsistent}
-\iflatexml
-\author{Bedrock Institute\thanks{\authornote}}
-\else
-\author{Bedrock Institute\hyperlink{titlenote}{\textsuperscript{*}}}
-\fi
+\author{Peter Zhang\\ \normalsize \href{mailto:peterzhangsg@gmail.com}{\texttt{peterzhangsg@gmail.com}}}
 \date{November 2026}
 
 \begin{document}
 \maketitle
-\titlenote{\authornote}
 
 \begin{abstract}
 We prove that Kisielewicz's weak double extension set theory \DEST{} is inconsistent: already two of its axioms, mixed extensionality and comprehension, contradict each other. \DEST{} has two membership relations, $\in$ and $\eps$; it interprets ZF, and its consistency was an open problem.
@@ -130,7 +120,7 @@ Holmes showed, using the regularity axiom, that the ordinals of the two relation
 \[
   A = \{\, z \mid z = V \;\vee\; \ord(z) \;\vee\; \bigl(V \in z \wedge (z \in z \oplus \Theta(z))\bigr) \,\}
 \]
-satisfies $A \in A \leftrightarrow A \notin A$, and the same argument refutes every formula that is asymmetric in this way. We then derive the asymmetry of the ordinals, up to exchanging the two relations, from mixed extensionality and comprehension without the regularity axiom; this is the only use of classical logic. Both parts are formalized in Agda and in Lean~4; a variant of the proof that uses no classical logic is formalized as additional code.
+satisfies $A \in A \leftrightarrow A \notin A$, and the same argument refutes every formula that is asymmetric in this way. We then derive the asymmetry of the ordinals, up to exchanging the two relations, from mixed extensionality and comprehension without the regularity axiom; this is the only use of classical logic. Both parts are formalized in Agda and in Lean~4; a variant of the proof that uses no classical logic is formalized as additional code. The code is at \repolink.
 \end{abstract}
 
 \section{The theory}\label{sec:1}
@@ -357,7 +347,7 @@ The proof of {\hyperref[thm:2]{Theorem~2}} applies {\hyperref[ax:ME]{\ME}}{} to 
 
 \section{Verification}\label{sec:6}
 
-The links \textup{\footnotesize[Agda\,$\cdot$\,Lean]} after the heads of definitions, theorems, lemmas, and propositions point to the corresponding code in the repository given on the first page.
+The code is in the repository \repolink. The links \textup{\footnotesize[Agda\,$\cdot$\,Lean]} after the heads of definitions, theorems, lemmas, and propositions point to the corresponding code there.
 
 \begin{itemize}
 \item \textbf{Agda} (2.8.0.2). \icode{agda/DESTInconsistency.agda} is a single file with no imports, whose \icode{OPTIONS} pragma sets \icode{-{}-safe -{}-without-K}. Sections 0--1 of the file (logic, syntax, readings, axioms, asymmetry) and the statements in its Section~4 are the trusted part. The theorems, quoted from the file, are
