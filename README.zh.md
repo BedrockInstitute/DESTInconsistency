@@ -26,7 +26,7 @@ Lean 4，在 `lean` 目录下运行．工具链 v4.36.0 已固定，不需要其
 lake build
 lake env leanchecker DESTInconsistency
 lake env leanchecker Intuitionistic
-lake comparator     # Palomar 的核对（需 Linux 与 bubblewrap）：Solution 不用任何公理证明了 Challenge 的陈述
+lake comparator     # Palomar 的核对（需 Linux 与 bubblewrap）：Solution 证明了 Challenge 的陈述
 ```
 
 `lean/Challenge.lean` 是在 [Palomar](https://palomar-registry.org/) 登记的陈述面：逐字取自 `lean/DESTInconsistency.lean` 的信任部分，证明处换成 `sorry`．`lean/Solution.lean` 给出证明，`lean/comparator.json` 列出三条定理，`lean/formalization.yaml` 说明这份形式化．

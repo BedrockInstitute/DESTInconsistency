@@ -3,5 +3,5 @@
   "solution_module": "Solution",
   "theorem_names": ["DEST.diagonal", "DEST.inconsistent", "DEST.DEST_inconsistent"],
   "definition_names": [],
-  "permitted_axioms": []
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

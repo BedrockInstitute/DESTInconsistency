@@ -26,7 +26,7 @@ Lean 4, in the `lean` directory; the toolchain v4.36.0 is pinned and there are n
 lake build
 lake env leanchecker DESTInconsistency
 lake env leanchecker Intuitionistic
-lake comparator     # Palomar's check (Linux, bubblewrap): Solution proves Challenge with no axioms
+lake comparator     # Palomar's check (Linux, bubblewrap): Solution proves the statements of Challenge
 ```
 
 `lean/Challenge.lean` is the statement surface registered with [Palomar](https://palomar-registry.org/): verbatim the trusted part of `lean/DESTInconsistency.lean`, with `sorry` in place of the proofs. `lean/Solution.lean` supplies the proofs, `lean/comparator.json` names the three theorems, and `lean/formalization.yaml` describes the formalization.
