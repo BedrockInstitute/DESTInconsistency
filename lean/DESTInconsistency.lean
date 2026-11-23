@@ -23,6 +23,10 @@ Paper: ../pdf/dest-inconsistency.en.pdf
 Agda version: ../agda/DESTInconsistency.agda.
 -/
 
+module
+
+@[expose] public section
+
 namespace DEST
 
 /-! ## Part I. Trusted part -/

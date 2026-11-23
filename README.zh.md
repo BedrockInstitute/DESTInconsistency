@@ -26,7 +26,10 @@ Lean 4，在 `lean` 目录下运行．工具链 v4.36.0 已固定，不需要其
 lake build
 lake env leanchecker DESTInconsistency
 lake env leanchecker Intuitionistic
+lake comparator     # Palomar 的核对（需 Linux 与 bubblewrap）：Solution 不用任何公理证明了 Challenge 的陈述
 ```
+
+`lean/Challenge.lean` 是在 [Palomar](https://palomar-registry.org/) 登记的陈述面：逐字取自 `lean/DESTInconsistency.lean` 的信任部分，证明处换成 `sorry`．`lean/Solution.lean` 给出证明，`lean/comparator.json` 列出三条定理，`lean/formalization.yaml` 说明这份形式化．
 
 各文件的信任部分、所证的定理与其他核对，见论文第 6 节．那里提到的盲测形式化，其输入与输出在 `blind-test/` 中；其中的 Lean 文件用 `lean intuitionistic.lean` 核对．
 
@@ -36,4 +39,4 @@ lake env leanchecker Intuitionistic
 
 ## 许可
 
-全部文件以 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可发布，全文见 [`LICENSE`](LICENSE)．© 2026 Bedrock Institute．
+代码，即 `agda/`、`lean/` 与 `blind-test/intuitionistic.lean`，以 Apache License 2.0 许可发布，全文见 [`LICENSE`](LICENSE)．论文与其余文件，即 `tex/`、`pdf/` 与 `blind-test/` 中的其他文件，以 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可发布，全文见 [`tex/LICENSE`](tex/LICENSE) 与 [`pdf/LICENSE`](pdf/LICENSE)．© 2026 Bedrock Institute．

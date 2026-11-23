@@ -11,6 +11,12 @@
   Part 3 states the two theorems.
 -/
 
+-- The module header below was added on 2026-11-23, because Palomar requires every .lean
+-- file of a registered repository to use Lean's module system; the rest is as produced.
+module
+
+@[expose] public section
+
 universe u
 
 namespace DEST

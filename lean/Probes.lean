@@ -5,7 +5,12 @@ They show that the formalization has no shortcut to a contradiction that
 Holmes's system lacks: the regular-parameter gate and the crossed direction
 of COMP both matter, and the Russell instance alone is satisfiable.
 -/
-import DESTInconsistency
+
+module
+
+public import DESTInconsistency
+
+@[expose] public section
 
 namespace DEST.Probes
 open DEST

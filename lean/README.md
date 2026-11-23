@@ -4,11 +4,12 @@ Comprehension alone refutes every asymmetric formula (`diagonal`, with no mixed 
 
 - `DESTInconsistency.lean`. Part I (syntax, the two readings, the axioms, asymmetry) and the statements in Part III are the trusted part. Part II is the proof; the file ends with `#print axioms`.
 - `Intuitionistic.lean`. Additional code: ME + regular-parameter COMP has no model, without classical logic, with another variant of the ordinal formula (paper, Sections 2 and 6). Its trusted part is that of the main file without the classical hypothesis.
+- `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`. The registration with [Palomar](https://palomar-registry.org/). `Challenge.lean` is verbatim the trusted part of `DESTInconsistency.lean`, with `sorry` in place of the three proofs; `Solution.lean` imports `DESTInconsistency`, which proves them. `lake comparator` checks that the statements agree and that the proofs use no axioms (`permitted_axioms` is empty).
 - `Probes.lean`. Sanity probes, not imported by the main file. They show three things:
   - ME together with the Russell instance has a one-point model;
   - ME plus comprehension without the regular-parameter condition is inconsistent;
   - comprehension with same-sided (non-crossed) faces is inconsistent by itself.
-- Toolchain: `leanprover/lean4:v4.36.0`, pinned in `lean-toolchain`. No Mathlib and no other dependency, so `lake-manifest.json` lists no packages.
+- Toolchain: `leanprover/lean4:v4.36.0`, pinned in `lean-toolchain`. No Mathlib and no other dependency, so `lake-manifest.json` lists no packages. Every file uses Lean's module system (`module`, then `@[expose] public section`), as Palomar requires.
 
 ## Check
 
@@ -17,7 +18,10 @@ rm -rf .lake
 lake build                                 # builds all three files and prints the #print axioms output
 lake env leanchecker DESTInconsistency     # re-checks the compiled development
 lake env leanchecker Intuitionistic        # the same for the additional file
+lake comparator                            # Palomar's check; needs Linux and bubblewrap
 ```
+
+On a machine without bubblewrap, `lake comparator --inadvisably-no-sandbox` runs the same check unsandboxed. It should end with `Your solution is okay!`.
 
 Expected `#print axioms` output for the main file:
 

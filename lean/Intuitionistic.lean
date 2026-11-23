@@ -23,6 +23,10 @@ Paper: ../pdf/dest-inconsistency.en.pdf
 Agda version: ../agda/Intuitionistic.agda.
 -/
 
+module
+
+@[expose] public section
+
 namespace DEST
 
 /-! ## Part I. Trusted part -/

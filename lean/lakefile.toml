@@ -1,5 +1,5 @@
 name = "DESTInconsistency"
-defaultTargets = ["DESTInconsistency", "Probes", "Intuitionistic"]
+defaultTargets = ["DESTInconsistency", "Probes", "Intuitionistic", "Challenge", "Solution"]
 
 [[lean_lib]]
 name = "DESTInconsistency"
@@ -9,3 +9,11 @@ name = "Probes"
 
 [[lean_lib]]
 name = "Intuitionistic"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

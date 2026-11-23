@@ -26,7 +26,10 @@ Lean 4, in the `lean` directory; the toolchain v4.36.0 is pinned and there are n
 lake build
 lake env leanchecker DESTInconsistency
 lake env leanchecker Intuitionistic
+lake comparator     # Palomar's check (Linux, bubblewrap): Solution proves Challenge with no axioms
 ```
+
+`lean/Challenge.lean` is the statement surface registered with [Palomar](https://palomar-registry.org/): verbatim the trusted part of `lean/DESTInconsistency.lean`, with `sorry` in place of the proofs. `lean/Solution.lean` supplies the proofs, `lean/comparator.json` names the three theorems, and `lean/formalization.yaml` describes the formalization.
 
 Section 6 of the paper says which parts of the files are trusted, which theorems they prove, and what else was checked. The inputs and outputs of the blind formalizations described there are in `blind-test/`; the Lean one is checked with `lean intuitionistic.lean`.
 
@@ -36,4 +39,4 @@ In the `tex` directory, `./build.sh` regenerates the code links and excerpts fro
 
 ## License
 
-All files are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the full text is in [`LICENSE`](LICENSE). © 2026 Bedrock Institute.
+The code, `agda/`, `lean/` and `blind-test/intuitionistic.lean`, is licensed under the Apache License 2.0; the full text is in [`LICENSE`](LICENSE). The paper and the other files, `tex/`, `pdf/` and the rest of `blind-test/`, are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the full text is in [`tex/LICENSE`](tex/LICENSE) and [`pdf/LICENSE`](pdf/LICENSE). © 2026 Bedrock Institute.

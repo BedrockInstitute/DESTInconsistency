@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Weak double extension set theory is inconsistent"
+  description: >-
+    Kisielewicz's weak double extension set theory DEST has two membership
+    relations and interprets ZF; its consistency was an open problem. This Lean 4
+    formalization (core only) proves that DEST is inconsistent, already without
+    its regularity axiom. Comprehension alone, in intuitionistic logic, refutes
+    every formula that is asymmetric between the two relations (DEST.diagonal);
+    with mixed extensionality and classical logic, given as an explicit
+    hypothesis, the ordinals are asymmetric, so DEST without regularity has no
+    model (DEST.inconsistent), and neither has full DEST (DEST.DEST_inconsistent).
+  authors:
+    - "Peter Zhang"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Peter Zhang"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03E70", "03E30", "03B35"]
+
+sources:
+  - title: "Weak double extension set theory is inconsistent"
+    type: original-proof
+    relationship: other
+    authors:
+      - "Peter Zhang"
+    location: "https://github.com/BedrockInstitute/DESTInconsistency/blob/main/pdf/dest-inconsistency.en.pdf"
+    note: >-
+      The paper that first presents the result. Its Section 6 describes this
+      formalization, and its Appendix A reproduces the statement surface.
+    license: "CC-BY-NC-SA-4.0"
+  - title: "The structure of the ordinals and the interpretation of ZF in double extension set theory"
+    type: paper
+    authors:
+      - "M. Randall Holmes"
+    location: "Studia Logica 79 (2005), 357-372"
+    relationship: background
+    note: "The axioms formalized here: Axioms 2.2, 2.5 and 2.8 with Definitions 2.1-2.7."
+  - title: "A very strong set theory?"
+    type: paper
+    authors:
+      - "Andrzej Kisielewicz"
+    location: "Studia Logica 61 (1998), 171-178"
+    relationship: background
+    note: "Introduces the weak double extension set theory DEST."
+
+status:
+  scope: >-
+    Formalized: Theorem 1 of the paper (DEST.diagonal) and Theorem 2
+    (DEST.inconsistent for DEST without regularity, DEST.DEST_inconsistent for full
+    DEST), as statements that no structure, a type with two membership relations,
+    satisfies the axioms. Classical logic is the explicit hypothesis dne of
+    DEST.inconsistent; DEST.diagonal uses neither mixed extensionality nor
+    classical logic. Not formalized: the passage from "no structure satisfies
+    the axioms" to inconsistency of the first-order theory, which uses the
+    completeness theorem. Comprehension is read as Holmes does in his proofs,
+    with the parameters quantified before the object, as Section 1 of the paper
+    explains.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The agent wrote and checked the Lean code under the direction of Peter
+        Zhang; the build was re-checked with leanchecker and with the independent
+        kernel nanoda 0.4.17.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "The paper's statement on the use of AI describes the workflow."
+  spend_usd: "subscription-based"
+  notes: >-
+    Peter Zhang led the research. ChatGPT (Astra 6.2) found the diagonal argument
+    as an external auditor; Claude Opus 5.5 generalized it, wrote this
+    formalization and an Agda version of the same statements, and drafted the
+    paper. Isolated Claude Opus 5.5 instances formalized the argument blind, in
+    Agda from the draft and from a one-page summary, and in Lean from the paper.
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean is verbatim the trusted part of
+    DESTInconsistency.lean, which the paper reproduces in Appendix A. In Lean,
+    comprehension yields an existential in Prop; the Agda version
+    (agda/DESTInconsistency.agda) gives each witness as a function of the
+    parameters.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements were audited against the paper by independent Claude Opus 5.5
+    reviews and cross-checked against the Agda version and against three blind
+    formalizations. Lean's leanchecker and nanoda re-check the compiled
+    development. No human peer review.
+
+alignment:
+  namespace: "DEST"
+  statements:
+    - source: "Theorem 1 (Diagonal)"
+      lean: "DEST.diagonal"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in DESTInconsistency.lean, re-exported by Solution.lean."
+    - source: "Theorem 2, first sentence (DEST without regularity)"
+      lean: "DEST.inconsistent"
+      module: "Challenge"
+      status: "proved"
+      note: "Classical logic is the hypothesis dne."
+    - source: "Theorem 2, second sentence (full DEST)"
+      lean: "DEST.DEST_inconsistent"
+      module: "Challenge"
+      status: "proved"
+      note: "Follows from DEST.inconsistent."
+
+acknowledgements: >-
+  M. Randall Holmes's analysis of double extension set theory; the Lean FRO's
+  leanchecker and lake comparator; nanoda.
