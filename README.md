@@ -20,7 +20,7 @@ agda --safe --no-libraries Intuitionistic.agda
 agda --safe --no-libraries Supplement.agda
 ```
 
-Lean 4, in the `lean` directory; the toolchain v4.36.0 is pinned and there are no dependencies:
+Lean 4, in the `lean` directory; the toolchain v4.36.0-rc2 is pinned and there are no dependencies. The checks reported in the paper were run on v4.36.0, and the code builds and checks the same way on both:
 
 ```
 lake build

@@ -20,7 +20,7 @@ agda --safe --no-libraries Intuitionistic.agda
 agda --safe --no-libraries Supplement.agda
 ```
 
-Lean 4，在 `lean` 目录下运行．工具链 v4.36.0 已固定，不需要其他依赖．
+Lean 4，在 `lean` 目录下运行．工具链固定为 v4.36.0-rc2，不需要其他依赖．论文所述的检查在 v4.36.0 上运行，代码在这两个版本上的构建与检查结果相同．
 
 ```
 lake build

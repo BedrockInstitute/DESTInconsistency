@@ -9,7 +9,7 @@ Comprehension alone refutes every asymmetric formula (`diagonal`, with no mixed 
   - ME together with the Russell instance has a one-point model;
   - ME plus comprehension without the regular-parameter condition is inconsistent;
   - comprehension with same-sided (non-crossed) faces is inconsistent by itself.
-- Toolchain: `leanprover/lean4:v4.36.0`, pinned in `lean-toolchain`. No Mathlib and no other dependency, so `lake-manifest.json` lists no packages. Every file uses Lean's module system (`module`, then `@[expose] public section`), as Palomar requires.
+- Toolchain: `leanprover/lean4:v4.36.0-rc2`, pinned in `lean-toolchain`. The checks reported in the paper were run on v4.36.0, with the same results. The pin is rc2 because Palomar's Challenge renderer fails on v4.36.0 (PalomarSubmission issue #203). No Mathlib and no other dependency, so `lake-manifest.json` lists no packages. Every file uses Lean's module system (`module`, then `@[expose] public section`), as Palomar requires.
 
 ## Check
 
