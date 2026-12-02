@@ -2,6 +2,8 @@
 
 **English** · [中文](README.zh.md)
 
+[![typecheck](https://github.com/BedrockInstitute/DESTInconsistency/actions/workflows/typecheck.yml/badge.svg)](https://github.com/BedrockInstitute/DESTInconsistency/actions/workflows/typecheck.yml)
+
 We prove that Kisielewicz's weak double extension set theory DEST is inconsistent: already two of its axioms, mixed extensionality (ME) and comprehension with regular parameters (COMP), contradict each other. DEST has two membership relations, $\in$ and $\varepsilon$; it interprets ZF, and its consistency was an open problem.
 
 The core is a diagonal theorem: comprehension alone refutes every formula that is *asymmetric* between the two membership relations, and this needs neither mixed extensionality nor classical logic. In the main proof, mixed extensionality and classical logic are used only to show that the ordinals are asymmetric. A variant of the proof with a different ordinal formula uses no classical logic at all, so the two axioms contradict each other even in intuitionistic logic; it is formalized as additional code in `agda/Intuitionistic.agda` and `lean/Intuitionistic.lean`.

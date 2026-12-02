@@ -1,0 +1,77 @@
+name: typecheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail
+
+jobs:
+  # Lean: lake build, leanchecker on DESTInconsistency and Intuitionistic, and the blind-test file.
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install elan (the toolchain itself comes from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: lake build
+        working-directory: lean
+        run: |
+          lake env lean --version
+          lake build
+
+      - name: leanchecker
+        working-directory: lean
+        run: |
+          lake env leanchecker DESTInconsistency
+          lake env leanchecker Intuitionistic
+
+      - name: Blind test
+        working-directory: blind-test
+        run: lean +"$(cat ../lean/lean-toolchain)" intuitionistic.lean
+
+  # Agda: DESTInconsistency, Intuitionistic and Supplement with Agda 2.8.0.2, no libraries.
+  agda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      AGDA_VERSION: 2.8.0.2
+      AGDA_SHA256: 2bcf24bb561b1be859bba841e5d67962d1616b3251bc147f878e4f60a2fbd9f7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Agda from the official release binary
+        run: |
+          mkdir -p "$RUNNER_TEMP/agda" && cd "$RUNNER_TEMP/agda"
+          archive="Agda-v${AGDA_VERSION}-linux.tar.xz"
+          curl -sSfLO "https://github.com/agda/agda/releases/download/v${AGDA_VERSION}/${archive}"
+          echo "${AGDA_SHA256}  ${archive}" | sha256sum -c -
+          tar -xJf "${archive}"
+          echo "$RUNNER_TEMP/agda" >> "$GITHUB_PATH"
+
+      - name: Check the version and set up the data directory
+        run: |
+          agda --version
+          test "$(agda --numeric-version)" = "$AGDA_VERSION"
+          agda --setup
+
+      - name: Typecheck
+        working-directory: agda
+        run: |
+          agda --safe --no-libraries DESTInconsistency.agda
+          agda --safe --no-libraries Intuitionistic.agda
+          agda --safe --no-libraries Supplement.agda
